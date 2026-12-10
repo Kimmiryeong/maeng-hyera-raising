@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>맹혜라 키우기 — 픽셀 아트 육성 RPG</title>
+    <!-- [영역: 카카오톡·SNS 공유 미리보기(Open Graph) 메타 태그] 링크 공유 시 게임 제목과 썸네일 카드를 노출한다. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="맹혜라 키우기">
+    <meta property="og:title" content="맹혜라 키우기 — 픽셀 아트 육성 RPG">
+    <meta property="og:description" content="새벽 2시의 지뢰감성 프린세스 메이커! 성별과 이름만 정해 1년간 키워보세요.">
+    <meta property="og:url" content="https://kimmiryeong.github.io/maeng-hyera-raising/">
+    <meta property="og:image" content="https://kimmiryeong.github.io/maeng-hyera-raising/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- [영역: 픽셀 폰트 로드] 한국어 도트 감성 폰트(Galmuri11 / DungGeunMo)를 CDN으로 불러오며 오프라인 시 시스템 폰트로 자연스럽게 폴백한다. -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- [영역: 최상위 게임 프레임] 쯔꾸루 감성의 픽셀 창 전체를 감싸는 중앙 정렬 게임 콘솔 컨테이너 -->
+    <div id="game_shell" class="game-shell">
+
+        <!-- [영역: 타이틀 화면] 게임 로고, 배경 캔버스, 새로 시작·이어하기·엔딩 도감 메뉴를 표시한다. -->
+        <section id="title_screen" class="screen screen-title is-active" aria-label="타이틀 화면">
+            <canvas id="title_bg_canvas" class="title-bg-canvas" width="320" height="200"></canvas>
+            <div class="title-overlay">
+                <div class="title-badge">PIXEL RAISING RPG · 12 MONTHS</div>
+                <h1 class="title-logo">
+                    <span class="title-logo-sub">새벽 2시의 지뢰감성 육성기</span>
+                    <span class="title-logo-main">맹혜라 키우기</span>
+                </h1>
+                <div class="title-preview-strip">
+                    <canvas id="title_preview_girl" class="pixel-canvas title-mini-sprite" width="24" height="32"></canvas>
+                    <span class="title-heart-pulse" aria-hidden="true">♥</span>
+                    <canvas id="title_preview_boy" class="pixel-canvas title-mini-sprite" width="24" height="32"></canvas>
+                </div>
+                <nav class="rpg-window title-menu" aria-label="메인 메뉴">
+                    <button type="button" id="btn_title_new" class="rpg-menu-btn is-selected">
+                        <span class="rpg-cursor" aria-hidden="true">▶</span>
+                        <span>새로 시작하기</span>
+                    </button>
+                    <button type="button" id="btn_title_continue" class="rpg-menu-btn" disabled>
+                        <span class="rpg-cursor" aria-hidden="true">▶</span>
+                        <span>이어하기</span>
+                        <span id="continue_meta" class="menu-sub-meta"></span>
+                    </button>
+                    <button type="button" id="btn_title_endings" class="rpg-menu-btn">
+                        <span class="rpg-cursor" aria-hidden="true">▶</span>
+                        <span>엔딩 도감</span>
+                        <span id="ending_count_meta" class="menu-sub-meta"></span>
+                    </button>
+                </nav>
+                <p class="title-hint">키보드(방향키/WASD + Z/Enter) 및 마우스·터치 모두 지원</p>
+            </div>
+        </section>
+
+        <!-- [영역: 캐릭터 생성 화면] 성별(여자/남자) 선택과 이름 입력만 간단히 받는 프린세스 메이커풍 시작 설정 화면 -->
+        <section id="create_screen" class="screen screen-create" aria-label="캐릭터 생성">
+            <div class="rpg-window create-panel">
+                <header class="panel-header">
+                    <button type="button" id="btn_create_back" class="rpg-mini-btn">◀ 타이틀</button>
+                    <h2 class="panel-title">새로운 동거 시작하기</h2>
+                    <span class="panel-step">성별 &amp; 이름</span>
+                </header>
+
+                <p class="create-desc">비 오는 밤, 인형가게 앞에서 데려온 아이. 성별을 고르고 이름을 지어주세요.</p>
+
+                <!-- [영역: 성별 선택 카드] 여자 / 남자 두 가지 선택지를 실시간 픽셀 초상화와 도트 캐릭터 미리보기로 보여준다. -->
+                <div class="gender-grid" role="radiogroup" aria-label="성별 선택">
+                    <button type="button" id="btn_gender_girl" class="rpg-card gender-card is-selected" data-gender="girl" role="radio" aria-checked="true">
+                        <div class="gender-preview-box">
+                            <canvas id="create_portrait_girl" class="pixel-canvas create-portrait" width="48" height="48"></canvas>
+                            <canvas id="create_sprite_girl" class="pixel-canvas create-sprite" width="24" height="32"></canvas>
+                        </div>
+                        <div class="gender-card-info">
+                            <span class="gender-tag">FEMALE</span>
+                            <strong class="gender-label">여자</strong>
+                            <span class="gender-note">트윈테일 · 레이스 리본 &amp; 오버핏 후드</span>
+                        </div>
+                    </button>
+
+                    <button type="button" id="btn_gender_boy" class="rpg-card gender-card" data-gender="boy" role="radio" aria-checked="false">
+                        <div class="gender-preview-box">
+                            <canvas id="create_portrait_boy" class="pixel-canvas create-portrait" width="48" height="48"></canvas>
+                            <canvas id="create_sprite_boy" class="pixel-canvas create-sprite" width="24" height="32"></canvas>
+                        </div>
+                        <div class="gender-card-info">
+                            <span class="gender-tag">MALE</span>
+                            <strong class="gender-label">남자</strong>
+                            <span class="gender-note">울프컷 · 실버 피어싱 &amp; 다크 니트</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- [영역: 이름 입력 폼] 캐릭터 이름만 입력받는 단일 입력 필드와 시작 버튼 -->
+                <form id="create_form" class="create-form">
+                    <label for="input_char_name" class="create-name-label">이름</label>
+                    <div class="create-name-row">
+                        <input
+                            type="text"
+                            id="input_char_name"
+                            class="rpg-input"
+                            maxlength="10"
+                            value="맹혜라"
+                            placeholder="이름 입력 (최대 10자)"
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" id="btn_create_start" class="rpg-primary-btn">
+                            함께 살기 시작 ▶
+                        </button>
+                    </div>
+                    <p id="create_error_msg" class="create-error" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- [영역: 메인 육성 화면] 상단 정보바, 좌측 쯔꾸루 방 탐험 캔버스·대화창, 우측 프린세스 메이커 스테이터스·커맨드 패널을 배치한다. -->
+        <section id="main_screen" class="screen screen-main" aria-label="메인 육성 화면">
+
+            <!-- [영역: 상단 HUD 바] 현재 연차/월/계절, 상태 배지, 소지금, 사운드 및 시스템 메뉴 버튼을 표시한다. -->
+            <header class="rpg-window hud-topbar">
+                <div class="hud-left">
+                    <span id="hud_season_badge" class="season-badge">🌸 봄</span>
+                    <strong id="hud_date_text" class="hud-date">4월 (1 / 12개월)</strong>
+                    <span id="hud_mood_badge" class="mood-badge is-calm">상태: 안정</span>
+                </div>
+                <div class="hud-right">
+                    <div class="gold-pill" title="현재 소지금">
+                        <canvas id="icon_gold_canvas" class="pixel-canvas hud-icon" width="16" height="16"></canvas>
+                        <span id="hud_gold_text">3,000 G</span>
+                    </div>
+                    <button type="button" id="btn_toggle_bgm" class="rpg-mini-btn" title="배경음악 켜기/끄기">🎵 BGM OFF</button>
+                    <button type="button" id="btn_toggle_sfx" class="rpg-mini-btn" title="효과음 켜기/끄기">🔊 효과음</button>
+                    <button type="button" id="btn_save_game" class="rpg-mini-btn" title="현재 진행상황 저장">💾 저장</button>
+                    <button type="button" id="btn_back_title" class="rpg-mini-btn" title="타이틀로 돌아가기">🏠 타이틀</button>
+                </div>
+            </header>
+
+            <!-- [영역: 메인 본문 그리드] 좌측 쯔꾸루 룸/대화 영역과 우측 스탯/명령 영역으로 구성된다. -->
+            <div class="main-grid">
+
+                <!-- [영역: 좌측 뷰포트 및 대화창] 도트 방 탐험·스케줄 연출 캔버스와 하단 RPG 메이커풍 초상화 대화창 -->
+                <div class="left-stage">
+                    <div class="rpg-window viewport-frame">
+                        <canvas id="room_canvas" class="pixel-canvas room-canvas" width="240" height="160"></canvas>
+
+                        <!-- [영역: 스케줄 진행 오버레이] 월간 스케줄(초순/중순/하순) 실행 시 현재 진행 주차와 스탯 변동 팝업을 띄운다. -->
+                        <div id="schedule_progress_banner" class="schedule-banner" hidden>
+                            <span id="schedule_slot_label" class="schedule-slot-tag">초순</span>
+                            <strong id="schedule_activity_title" class="schedule-act-name">편의점 야간알바</strong>
+                            <span id="schedule_outcome_badge" class="schedule-outcome">성공!</span>
+                        </div>
+
+                        <!-- [영역: 룸 조작 힌트 바] 방향키 이동 또는 오브젝트 클릭 안내와 현재 방 안의 상호작용 가능 대상을 표시한다. -->
+                        <div id="room_control_bar" class="room-control-bar">
+                            <span id="room_interact_hint">방향키/WASD 이동 · 가구 클릭 또는 Space/Enter 조사</span>
+                            <div class="dpad-mini" aria-label="이동 보조 패드">
+                                <button type="button" class="dpad-btn" data-dir="up" aria-label="위로 이동">▲</button>
+                                <button type="button" class="dpad-btn" data-dir="left" aria-label="왼쪽 이동">◀</button>
+                                <button type="button" class="dpad-btn" data-dir="down" aria-label="아래로 이동">▼</button>
+                                <button type="button" class="dpad-btn" data-dir="right" aria-label="오른쪽 이동">▶</button>
+                                <button type="button" id="btn_room_interact" class="dpad-act-btn">조사</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- [영역: 쯔꾸루 대화창] 48x48 도트 초상화, 이름표, 타자기 효과 대사, 선택지 버튼을 표시한다. -->
+                    <div class="rpg-window dialog-box" id="dialog_box">
+                        <div class="portrait-frame">
+                            <canvas id="dialog_portrait" class="pixel-canvas dialog-portrait" width="48" height="48"></canvas>
+                            <span id="dialog_outfit_tag" class="outfit-tag">후드</span>
+                        </div>
+                        <div class="dialog-content">
+                            <div class="dialog-name-row">
+                                <strong id="dialog_speaker_name" class="dialog-speaker">맹혜라</strong>
+                                <span id="dialog_emotion_label" class="dialog-emotion">평온</span>
+                            </div>
+                            <p id="dialog_text" class="dialog-text" aria-live="polite">오늘 방 안 공기가 꽤 포근하네.</p>
+                            <div id="dialog_choices" class="dialog-choices" hidden></div>
+                            <button type="button" id="btn_dialog_next" class="dialog-next-btn" hidden>다음 ▼</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- [영역: 우측 스테이터스 및 커맨드 패널] 캐릭터 파라미터 8종 게이지와 스케줄·대화·상점·도감 메뉴를 배치한다. -->
+                <aside class="right-sidebar">
+                    <div class="rpg-window status-panel">
+                        <div class="status-header">
+                            <div class="status-identity">
+                                <strong id="stat_char_name">맹혜라</strong>
+                                <span id="stat_char_subtitle" class="stat-subtitle">방구석 1개월차</span>
+                            </div>
+                            <span id="stat_care_left" class="care-pill">이번 달 케어 2회</span>
+                        </div>
+
+                        <!-- [영역: 파라미터 게이지 목록] 스크립트에서 8개 스탯 바를 동적으로 렌더링한다. -->
+                        <div id="stats_container" class="stats-list"></div>
+                    </div>
+
+                    <div class="rpg-window command-panel">
+                        <h3 class="command-title">행동 커맨드</h3>
+                        <div class="command-grid">
+                            <button type="button" id="btn_cmd_schedule" class="rpg-cmd-btn is-accent">
+                                <span class="cmd-icon">📅</span>
+                                <span class="cmd-text">
+                                    <strong>이번 달 스케줄</strong>
+                                    <small>초순·중순·하순 3칸 편성</small>
+                                </span>
+                            </button>
+                            <button type="button" id="btn_cmd_talk" class="rpg-cmd-btn">
+                                <span class="cmd-icon">💬</span>
+                                <span class="cmd-text">
+                                    <strong>대화 · 케어</strong>
+                                    <small>쓰다듬기 / 심야 톡 / 용돈</small>
+                                </span>
+                            </button>
+                            <button type="button" id="btn_cmd_shop" class="rpg-cmd-btn">
+                                <span class="cmd-icon">🛍️</span>
+                                <span class="cmd-text">
+                                    <strong>상점 · 옷장</strong>
+                                    <small>간식 · 인형 · 의상 갈아입기</small>
+                                </span>
+                            </button>
+                            <button type="button" id="btn_cmd_diary" class="rpg-cmd-btn">
+                                <span class="cmd-icon">📖</span>
+                                <span class="cmd-text">
+                                    <strong>성장 일기 · 도감</strong>
+                                    <small>기록 &amp; 엔딩 진척 확인</small>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- [영역: 공용 모달 레이어] 스케줄 편성, 대화 케어 메뉴, 상점/옷장, 일기/도감, 최종 엔딩 카드 모달을 표시한다. -->
+        <div id="modal_backdrop" class="modal-backdrop" hidden>
+            <div id="modal_window" class="rpg-window modal-window" role="dialog" aria-modal="true" aria-labelledby="modal_title">
+                <header class="modal-header">
+                    <h2 id="modal_title" class="modal-title">모달 제목</h2>
+                    <button type="button" id="btn_modal_close" class="rpg-mini-btn" aria-label="창 닫기">✕ 닫기</button>
+                </header>
+                <div id="modal_body" class="modal-body"></div>
+            </div>
+        </div>
+
+        <!-- [영역: 알림 토스트] 저장 완료나 상태 변화를 짧게 안내하는 도트 배너 -->
+        <div id="toast_banner" class="toast-banner" hidden></div>
+    </div>
+
+    <!-- [영역: 스크립트 로드] 오프라인(file://) 실행도 지원하도록 의존 순서에 따라 순수 JS 모듈을 순차 로드한다. -->
+    <script defer src="js/data.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/pixel_art.js"></script>
+    <script defer src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,1268 @@
+/* ==========================================================================
+   맹혜라 키우기 — 쯔꾸루 픽셀 아트 육성 RPG 스타일시트
+   ========================================================================== */
+
+:root {
+    --bg-void: #0d0916; /* 전체 배경의 가장 어두운 심야 보라색 */
+    --bg-backdrop: #151024; /* 화면 바깥쪽 도트 패턴 바탕색 */
+    --win-top: #261b3e; /* RPG 메이커 창 상단 그라데이션 색상 */
+    --win-bottom: #161026; /* RPG 메이커 창 하단 그라데이션 색상 */
+    --win-border-light: #efe6ff; /* 창 외곽 픽셀 하이라이트 테두리 색 */
+    --win-border-mid: #8b70b8; /* 창 중간 보더 음영 색 */
+    --win-border-dark: #0a0612; /* 창 외곽 진한 그림자 테두리 색 */
+    --text-main: #f8f2ff; /* 기본 본문 텍스트 밝은 라벤더 화이트 */
+    --text-muted: #b7a8d6; /* 보조 설명 텍스트 연보라색 */
+    --accent-pink: #ff7eb6; /* 지뢰계 포인트 네온 핑크 */
+    --accent-pink-soft: #ffb3d6; /* 부드러운 파스텔 핑크 강조색 */
+    --accent-purple: #a78bfa; /* 감성 보라 강조색 */
+    --accent-mint: #6ee7b7; /* 회복·안정 상태 민트색 */
+    --accent-gold: #fde047; /* 소지금·성공 강조 골드색 */
+    --accent-danger: #fb7185; /* 스트레스·멘붕 경고 코랄 레드 */
+    --pixel-font: 'Galmuri11', 'DungGeunMo', 'Dotum', 'Malgun Gothic', monospace; /* 도트 감성 한글 폰트 스택 */
+}
+
+/* [영역: 기본 초기화 및 도트 배경] 모든 요소의 박스 크기 계산을 통일하고 픽셀 격자 배경을 적용한다. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: var(--bg-void);
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 126, 182, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(167, 139, 250, 0.1), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 16px 16px, 16px 16px;
+    color: var(--text-main);
+    font-family: var(--pixel-font);
+    font-size: 14px;
+    line-height: 1.5;
+    user-select: none;
+}
+
+button,
+input {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pixel-canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    display: block;
+}
+
+/* [영역: 게임 콘솔 외곽 프레임] 중앙 정렬된 게임 전체 컨테이너 */
+.game-shell {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 14px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.is-active {
+    display: block;
+}
+
+/* [영역: RPG 메이커 공용 창 스타일] 이중 픽셀 테두리와 짙은 밤하늘 그라데이션 윈도우스킨 */
+.rpg-window {
+    background: linear-gradient(180deg, var(--win-top) 0%, var(--win-bottom) 100%);
+    border: 2px solid var(--win-border-light);
+    box-shadow:
+        inset 0 0 0 2px var(--win-border-mid),
+        0 0 0 2px var(--win-border-dark),
+        0 8px 20px rgba(0, 0, 0, 0.55);
+    border-radius: 4px;
+    position: relative;
+}
+
+.rpg-mini-btn {
+    background: #2e204b;
+    border: 2px solid #9d86cc;
+    box-shadow: inset 0 -2px 0 #1b1230;
+    color: var(--text-main);
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.rpg-mini-btn:hover:not(:disabled) {
+    background: #3f2b66;
+    border-color: var(--accent-pink);
+}
+
+.rpg-mini-btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.rpg-mini-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.rpg-primary-btn {
+    background: linear-gradient(180deg, #ff7eb6 0%, #d9468f 100%);
+    border: 2px solid #ffe4f1;
+    box-shadow: inset 0 -3px 0 #9d174d, 0 4px 0 #12091b;
+    color: #fff;
+    font-weight: 700;
+    padding: 10px 18px;
+    cursor: pointer;
+    border-radius: 4px;
+    text-shadow: 1px 1px 0 #6b0f37;
+    transition: transform 0.08s ease, filter 0.12s ease;
+}
+
+.rpg-primary-btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+.rpg-primary-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: inset 0 -1px 0 #9d174d, 0 2px 0 #12091b;
+}
+
+/* [영역: 타이틀 화면] 도트 밤하늘 배경 캔버스 위에 게임 로고와 메뉴 창을 중앙 배치한다. */
+.screen-title {
+    position: relative;
+    min-height: 620px;
+    border: 3px solid var(--win-border-light);
+    box-shadow: 0 0 0 3px var(--win-border-dark), 0 18px 40px rgba(0, 0, 0, 0.7);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #100b1d;
+}
+
+.title-bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.title-overlay {
+    position: relative;
+    z-index: 2;
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
+    background: radial-gradient(circle at center, rgba(16, 11, 29, 0.35), rgba(10, 6, 18, 0.78));
+    text-align: center;
+    gap: 16px;
+}
+
+.title-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--accent-pink-soft);
+    background: rgba(20, 14, 34, 0.85);
+    border: 1px solid var(--accent-pink);
+    border-radius: 2px;
+}
+
+.title-logo {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.title-logo-sub {
+    font-size: 14px;
+    font-weight: 400;
+    color: #e9d5ff;
+    text-shadow: 2px 2px 0 #12081f;
+}
+
+.title-logo-main {
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.15;
+    color: #fff5fb;
+    text-shadow:
+        0 3px 0 #a21caf,
+        0 6px 0 #3b0764,
+        0 0 22px rgba(255, 126, 182, 0.55);
+    letter-spacing: 0.04em;
+}
+
+.title-preview-strip {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 8px 18px;
+    background: rgba(18, 12, 31, 0.72);
+    border: 1px solid rgba(255, 179, 214, 0.35);
+    border-radius: 4px;
+}
+
+.title-mini-sprite {
+    width: 48px;
+    height: 64px;
+}
+
+.title-heart-pulse {
+    color: var(--accent-pink);
+    font-size: 20px;
+    animation: heart_beat 1.2s infinite ease-in-out;
+}
+
+.title-menu {
+    width: min(340px, 100%);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rpg-menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 12px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+.rpg-menu-btn:hover:not(:disabled),
+.rpg-menu-btn.is-selected:not(:disabled) {
+    background: rgba(255, 126, 182, 0.16);
+    border-color: var(--accent-pink);
+}
+
+.rpg-menu-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.rpg-cursor {
+    color: var(--accent-pink);
+    opacity: 0;
+    font-size: 12px;
+    animation: cursor_blink 0.9s infinite;
+}
+
+.rpg-menu-btn:hover:not(:disabled) .rpg-cursor,
+.rpg-menu-btn.is-selected:not(:disabled) .rpg-cursor {
+    opacity: 1;
+}
+
+.menu-sub-meta {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.title-hint {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* [영역: 캐릭터 생성 화면] 성별 카드 2개와 이름 입력창을 집중 배치한다. */
+.create-panel {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 20px 22px;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.panel-title {
+    margin: 0;
+    font-size: 20px;
+    color: var(--accent-pink-soft);
+}
+
+.panel-step {
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 3px 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 3px;
+}
+
+.create-desc {
+    margin: 14px 0 16px;
+    color: var(--text-main);
+    font-size: 14px;
+}
+
+.gender-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.rpg-card {
+    background: rgba(16, 11, 28, 0.85);
+    border: 2px solid #594480;
+    border-radius: 4px;
+    padding: 14px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.14s ease, transform 0.1s ease, background 0.14s ease;
+}
+
+.rpg-card:hover {
+    border-color: var(--accent-purple);
+    transform: translateY(-2px);
+}
+
+.gender-card.is-selected {
+    border-color: var(--accent-pink);
+    background: linear-gradient(180deg, rgba(255, 126, 182, 0.15), rgba(36, 22, 60, 0.92));
+    box-shadow: 0 0 0 2px rgba(255, 126, 182, 0.28);
+}
+
+.gender-preview-box {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 14px;
+    padding: 10px;
+    background: #120c20;
+    border: 1px solid #3c2c5c;
+    border-radius: 3px;
+}
+
+.create-portrait {
+    width: 96px;
+    height: 96px;
+    border: 2px solid #7c62ac;
+    background: #211737;
+}
+
+.create-sprite {
+    width: 48px;
+    height: 64px;
+}
+
+.gender-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.gender-tag {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--accent-pink);
+}
+
+.gender-label {
+    font-size: 18px;
+    color: #fff;
+}
+
+.gender-note {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.create-form {
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.create-name-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--accent-pink-soft);
+}
+
+.create-name-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.rpg-input {
+    flex: 1;
+    min-width: 0;
+    background: #100b1d;
+    border: 2px solid #8a70ba;
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 16px;
+    color: #fff;
+    outline: none;
+}
+
+.rpg-input:focus {
+    border-color: var(--accent-pink);
+    box-shadow: 0 0 0 2px rgba(255, 126, 182, 0.25);
+}
+
+.create-error {
+    margin: 6px 0 0;
+    min-height: 18px;
+    font-size: 12px;
+    color: var(--accent-danger);
+}
+
+/* [영역: 메인 육성 화면 레이아웃] 상단 바 아래 2열 그리드로 뷰포트와 사이드바를 배치한다. */
+.screen-main.is-active {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hud-topbar {
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.hud-left,
+.hud-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.season-badge {
+    background: rgba(255, 126, 182, 0.18);
+    border: 1px solid var(--accent-pink);
+    color: #ffe3f0;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.hud-date {
+    font-size: 15px;
+    color: #fff;
+}
+
+.mood-badge {
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    border: 1px solid transparent;
+}
+
+.mood-badge.is-calm {
+    background: rgba(110, 231, 183, 0.15);
+    border-color: var(--accent-mint);
+    color: var(--accent-mint);
+}
+
+.mood-badge.is-emo {
+    background: rgba(167, 139, 250, 0.2);
+    border-color: var(--accent-purple);
+    color: #ddd6fe;
+}
+
+.mood-badge.is-obsess {
+    background: rgba(255, 126, 182, 0.2);
+    border-color: var(--accent-pink);
+    color: var(--accent-pink-soft);
+}
+
+.mood-badge.is-crisis {
+    background: rgba(251, 113, 133, 0.22);
+    border-color: var(--accent-danger);
+    color: #fecdd3;
+}
+
+.gold-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #110b1f;
+    border: 1px solid #d4a72c;
+    padding: 3px 10px;
+    border-radius: 3px;
+    color: var(--accent-gold);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.hud-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 12px;
+    align-items: start;
+}
+
+/* [영역: 좌측 뷰포트와 RPG 대화창] 3:2 비율의 픽셀 룸 캔버스와 하단 초상화 대사 박스를 배치한다. */
+.left-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.viewport-frame {
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.room-canvas {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    max-height: 455px;
+    background: #120c20;
+    border: 2px solid #48366c;
+    cursor: pointer;
+}
+
+.schedule-banner {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    background: rgba(16, 10, 29, 0.92);
+    border: 2px solid var(--accent-pink);
+    border-radius: 3px;
+    z-index: 4;
+}
+
+.schedule-banner[hidden] {
+    display: none;
+}
+
+.schedule-slot-tag {
+    background: var(--accent-pink);
+    color: #1c0b1f;
+    font-weight: 700;
+    padding: 2px 7px;
+    font-size: 12px;
+    border-radius: 2px;
+}
+
+.schedule-act-name {
+    font-size: 14px;
+    color: #fff;
+}
+
+.schedule-outcome {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--accent-gold);
+}
+
+.room-control-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.dpad-mini {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.dpad-btn,
+.dpad-act-btn {
+    background: #281b42;
+    border: 1px solid #7d63ad;
+    color: var(--text-main);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.dpad-act-btn {
+    border-color: var(--accent-pink);
+    color: var(--accent-pink-soft);
+}
+
+.dpad-btn:hover,
+.dpad-act-btn:hover {
+    background: #3d2a64;
+}
+
+/* [영역: 쯔꾸루 하단 대화창] 초상화 박스(좌)와 대사 텍스트·선택지 영역(우) */
+.dialog-box {
+    padding: 10px 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    min-height: 138px;
+}
+
+.portrait-frame {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.dialog-portrait {
+    width: 96px;
+    height: 96px;
+    background: #140e24;
+    border: 2px solid var(--win-border-mid);
+    border-radius: 3px;
+}
+
+.outfit-tag {
+    font-size: 10px;
+    color: var(--accent-pink-soft);
+    background: rgba(255, 126, 182, 0.14);
+    border: 1px solid rgba(255, 126, 182, 0.4);
+    padding: 1px 6px;
+    border-radius: 2px;
+}
+
+.dialog-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 112px;
+}
+
+.dialog-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dialog-speaker {
+    font-size: 15px;
+    color: var(--accent-pink-soft);
+}
+
+.dialog-emotion {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.08);
+    padding: 1px 6px;
+    border-radius: 2px;
+}
+
+.dialog-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #fff;
+    white-space: pre-line;
+    flex: 1;
+}
+
+.dialog-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.dialog-choice-btn {
+    background: #2f204c;
+    border: 1px solid var(--accent-pink);
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.dialog-choice-btn:hover {
+    background: rgba(255, 126, 182, 0.25);
+}
+
+.dialog-next-btn {
+    align-self: flex-end;
+    background: transparent;
+    border: none;
+    color: var(--accent-pink);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 2px 4px;
+    animation: cursor_blink 0.9s infinite;
+}
+
+/* [영역: 우측 스테이터스 및 커맨드 사이드바] 8종 파라미터 바와 4대 행동 버튼을 표시한다. */
+.right-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.status-panel {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.status-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.status-identity {
+    display: flex;
+    flex-direction: column;
+}
+
+#stat_char_name {
+    font-size: 16px;
+    color: #fff;
+}
+
+.stat-subtitle {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.care-pill {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: rgba(167, 139, 250, 0.18);
+    border: 1px solid var(--accent-purple);
+    color: #e9d5ff;
+}
+
+.stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.stat-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.stat-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.stat-label-wrap {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-main);
+}
+
+.stat-val {
+    font-weight: 700;
+    color: #fff;
+}
+
+.stat-bar-track {
+    height: 8px;
+    background: #0f0a1a;
+    border: 1px solid #48356b;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    transition: width 0.25s ease;
+}
+
+.command-panel {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.command-title {
+    margin: 0;
+    font-size: 13px;
+    color: var(--accent-pink-soft);
+}
+
+.command-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+}
+
+.rpg-cmd-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    background: #23183b;
+    border: 2px solid #6b5399;
+    border-radius: 4px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.12s ease, background 0.12s ease, transform 0.08s ease;
+}
+
+.rpg-cmd-btn:hover:not(:disabled) {
+    border-color: var(--accent-pink);
+    background: #312153;
+}
+
+.rpg-cmd-btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.rpg-cmd-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.rpg-cmd-btn.is-accent {
+    border-color: var(--accent-pink);
+    background: linear-gradient(90deg, rgba(255, 126, 182, 0.2), rgba(35, 24, 59, 0.95));
+}
+
+.cmd-icon {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
+
+.cmd-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.cmd-text strong {
+    font-size: 13px;
+    color: #fff;
+}
+
+.cmd-text small {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* [영역: 공용 모달 창] 스케줄 편성, 케어 대화, 상점/옷장, 성장 일기 및 엔딩 결과 카드 스타일 */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(8, 5, 15, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-backdrop[hidden] {
+    display: none;
+}
+
+.modal-window {
+    width: min(860px, 100%);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: rgba(14, 9, 25, 0.7);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.modal-title {
+    margin: 0;
+    font-size: 16px;
+    color: var(--accent-pink-soft);
+}
+
+.modal-body {
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* [영역: 스케줄 편성 UI] 3슬롯(초순/중순/하순) 선택 박스와 카테고리별 활동 카드 그리드 */
+.schedule-slots-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.schedule-slot-card {
+    background: #140e24;
+    border: 2px solid #594480;
+    border-radius: 4px;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+}
+
+.schedule-slot-card.is-active {
+    border-color: var(--accent-pink);
+    background: rgba(255, 126, 182, 0.14);
+}
+
+.slot-period {
+    font-size: 11px;
+    color: var(--accent-pink-soft);
+}
+
+.slot-chosen-name {
+    font-size: 14px;
+    color: #fff;
+}
+
+.slot-chosen-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.activity-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: #23183a;
+    border: 1px solid #6b5399;
+    color: var(--text-muted);
+    padding: 5px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.tab-btn.is-active {
+    border-color: var(--accent-pink);
+    color: #fff;
+    background: rgba(255, 126, 182, 0.2);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.action-card {
+    background: #18112b;
+    border: 2px solid #4e3b73;
+    border-radius: 4px;
+    padding: 10px 12px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.action-card:hover:not(:disabled) {
+    border-color: var(--accent-pink);
+    background: #231940;
+}
+
+.action-card:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.action-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.action-card-title {
+    font-size: 14px;
+    color: #fff;
+}
+
+.action-cost-tag {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 2px;
+}
+
+.action-cost-tag.is-earn {
+    background: rgba(253, 224, 71, 0.16);
+    color: var(--accent-gold);
+}
+
+.action-cost-tag.is-spend {
+    background: rgba(251, 113, 133, 0.18);
+    color: #fecdd3;
+}
+
+.action-cost-tag.is-free {
+    background: rgba(110, 231, 183, 0.16);
+    color: var(--accent-mint);
+}
+
+.action-card-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.action-effects-line {
+    font-size: 11px;
+    color: #ddd6fe;
+}
+
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    flex-wrap: wrap;
+}
+
+/* [영역: 일기·엔딩 도감·엔딩 카드 스타일] */
+.diary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.diary-entry {
+    padding: 7px 10px;
+    background: #140e24;
+    border-left: 3px solid var(--accent-pink);
+    font-size: 12px;
+    color: var(--text-main);
+}
+
+.ending-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ending-item {
+    padding: 10px;
+    background: #140e24;
+    border: 1px solid #4d3b70;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ending-item.is-unlocked {
+    border-color: var(--accent-pink);
+}
+
+.ending-ceremony {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.ending-portrait-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 18px;
+    background: #130d22;
+    border: 2px solid var(--accent-pink);
+    border-radius: 4px;
+}
+
+.ending-badge-rank {
+    font-size: 12px;
+    color: var(--accent-gold);
+    letter-spacing: 0.1em;
+}
+
+.ending-headline {
+    margin: 0;
+    font-size: 24px;
+    color: var(--accent-pink-soft);
+}
+
+.ending-epilogue {
+    margin: 0;
+    max-width: 620px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-main);
+    white-space: pre-line;
+}
+
+/* [영역: 알림 토스트] */
+.toast-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    background: #1f1635;
+    border: 2px solid var(--accent-pink);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    font-size: 13px;
+}
+
+.toast-banner[hidden] {
+    display: none;
+}
+
+/* [영역: 키프레임 애니메이션] 커서 깜박임과 타이틀 하트 맥박 애니메이션 */
+@keyframes cursor_blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@keyframes heart_beat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* [영역: 반응형 레이아웃] 모바일·카카오톡 인앱 브라우저에서도 보기 편하도록 1열 및 컴팩트 그리드로 조정한다. */
+@media (max-width: 920px) {
+    .screen-title,
+    .title-overlay {
+        min-height: 520px;
+    }
+
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .room-control-bar {
+        flex-wrap: wrap;
+    }
+
+    .dpad-btn,
+    .dpad-act-btn {
+        padding: 5px 10px;
+        font-size: 13px;
+    }
+
+    .stats-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px 12px;
+    }
+
+    .command-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gender-grid,
+    .cards-grid,
+    .schedule-slots-row,
+    .ending-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .create-name-row {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 520px) {
+    .command-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dialog-portrait {
+        width: 76px;
+        height: 76px;
+    }
+}
