@@ -9,48 +9,59 @@ const ROOM_ROWS = 10; // 방 세로 타일 수 (10 * 16 = 160px)
 
 const OUTFIT_PALETTES = {
     hoodie: {
-        main: '#6d4c9c',
-        shadow: '#4a316e',
-        accent: '#ff85be',
-        trim: '#e9d8fd',
-        bottom: '#241b36'
+        main: '#1e1529',
+        shadow: '#110a1a',
+        accent: '#ff5c9e',
+        trim: '#fff2f8',
+        bottom: '#160f21'
     },
     jirai: {
-        main: '#241930',
-        shadow: '#130c1c',
-        accent: '#ff5ea8',
-        trim: '#ffe8f3',
-        bottom: '#181024'
+        main: '#24152b',
+        shadow: '#120917',
+        accent: '#ff3b8b',
+        trim: '#ffe8f4',
+        bottom: '#160d1c'
     },
     pajama: {
-        main: '#ffa6cd',
-        shadow: '#db74a2',
+        main: '#ff9ec7',
+        shadow: '#d96c9b',
         accent: '#ffffff',
-        trim: '#fff0f7',
-        bottom: '#f48fb8'
+        trim: '#fff5fa',
+        bottom: '#f285b4'
     },
     blazer: {
-        main: '#28365e',
-        shadow: '#18213d',
-        accent: '#be185d',
+        main: '#1c2238',
+        shadow: '#101424',
+        accent: '#e11d68',
         trim: '#f8fafc',
-        bottom: '#1b2238'
+        bottom: '#14182b'
     }
-}; // 착용 의상 ID별 도트 컬러 팔레트 매핑
+}; // 착용 의상 ID별 지뢰계 블랙·핑크 중심 도트 컬러 팔레트 매핑
 
 const SKIN_PALETTE = {
-    outline: '#1a1126',
-    base: '#ffe6de',
-    shade: '#f0bfb6',
-    blush: '#ff8fb1',
-    hair_dark: '#1f172b',
-    hair_mid: '#34274a',
-    hair_hi: '#59447a',
-    eye_iris: '#e14d94',
-    eye_dark: '#571845',
+    outline: '#140c1f',
+    base: '#fff0ec',
+    shade: '#e8cbd6',
+    blush: '#ff7aa8',
+    pien: '#ff3b78',
+    hair_dark: '#181122',
+    hair_mid: '#2b1f3d',
+    hair_hi: '#523b70',
+    eye_iris: '#ff3b8b',
+    eye_dark: '#381036',
     eye_white: '#ffffff',
-    silver: '#d8dee9'
-}; // 인물 도트 공용 피부·머리카락·눈동자 팔레트
+    silver: '#e2e8f0'
+}; // 지뢰계 도자기 피부·블랙 헤어·피엔 눈동자 공용 팔레트
+
+const BUNNY_POSTER_MATRIX = [
+    '.P....P.',
+    '.PW..WP.',
+    '.PW..WP.',
+    '.WWWWWW.',
+    'WWKWWKWW',
+    'WWWPWWWW',
+    '.WWWWWW.'
+]; // 방 벽면에 걸리는 토끼 포스터 도트 매트릭스
 
 const MOON_ICON_MATRIX = [
     '......MMMMMM....',
@@ -235,10 +246,12 @@ function draw_chibi_sprite(canvas_or_ctx, options) {
         px_rect(ctx, 8, 20 + bob_y, 8, 3, outfit.shadow);
         px_rect(ctx, 7, 23 + bob_y, 10, 3, outfit.bottom);
 
-        // 의상별 흉부 포인트(리본/지퍼/단추)
+        // 의상별 흉부 지뢰계 레이스·리본 포인트
         if (dir !== 'up') {
-            px_rect(ctx, 11, 18 + bob_y, 2, 2, outfit.accent);
-            px_rect(ctx, 10, 17 + bob_y, 4, 1, outfit.trim);
+            px_rect(ctx, 9, 17 + bob_y, 6, 1, outfit.trim);
+            px_rect(ctx, 10, 18 + bob_y, 4, 2, outfit.accent);
+            px_rect(ctx, 11, 18 + bob_y, 2, 1, '#ffe4f3');
+            px_rect(ctx, 8, 22 + bob_y, 8, 1, outfit.accent);
         }
 
         // 팔 포즈 분기
@@ -250,7 +263,7 @@ function draw_chibi_sprite(canvas_or_ctx, options) {
         } else if (pose === 'phone') {
             px_rect(ctx, 6, 18 + bob_y, 2, 4, outfit.main);
             px_rect(ctx, 15, 18 + bob_y, 3, 3, outfit.main);
-            px_rect(ctx, 11, 18 + bob_y, 3, 4, '#67e8f9');
+            px_rect(ctx, 11, 18 + bob_y, 3, 4, '#ff9ecd');
         } else {
             px_rect(ctx, 6, 18 + bob_y, 2, 5, outfit.main);
             px_rect(ctx, 16, 18 + bob_y, 2, 5, outfit.main);
@@ -263,15 +276,15 @@ function draw_chibi_sprite(canvas_or_ctx, options) {
     px_rect(ctx, 5, 3 + bob_y, 14, 14, SKIN_PALETTE.outline);
     px_rect(ctx, 4, 5 + bob_y, 16, 10, SKIN_PALETTE.outline);
 
-    // 성별별 헤어스타일(여자: 트윈테일 + 리본, 남자: 울프컷 + 아호게)
+    // 성별별 지뢰계 헤어스타일(여자: 빅 리본 트윈테일, 남자: 다크 울프컷 + 실버 클립)
     if (gender === 'girl') {
-        px_rect(ctx, 3, 9 + bob_y, 3, 8, SKIN_PALETTE.hair_dark);
-        px_rect(ctx, 18, 9 + bob_y, 3, 8, SKIN_PALETTE.hair_dark);
-        px_rect(ctx, 4, 8 + bob_y, 2, 2, outfit.accent);
-        px_rect(ctx, 18, 8 + bob_y, 2, 2, outfit.accent);
+        px_rect(ctx, 2, 9 + bob_y, 4, 9, SKIN_PALETTE.hair_dark);
+        px_rect(ctx, 18, 9 + bob_y, 4, 9, SKIN_PALETTE.hair_dark);
+        px_rect(ctx, 3, 7 + bob_y, 3, 3, outfit.accent);
+        px_rect(ctx, 18, 7 + bob_y, 3, 3, outfit.accent);
     } else {
-        px_rect(ctx, 4, 9 + bob_y, 2, 6, SKIN_PALETTE.hair_dark);
-        px_rect(ctx, 18, 9 + bob_y, 2, 6, SKIN_PALETTE.hair_dark);
+        px_rect(ctx, 4, 9 + bob_y, 2, 7, SKIN_PALETTE.hair_dark);
+        px_rect(ctx, 18, 9 + bob_y, 2, 7, SKIN_PALETTE.hair_dark);
         px_rect(ctx, 11, 1 + bob_y, 2, 2, SKIN_PALETTE.hair_mid);
         px_rect(ctx, 12, 2 + bob_y, 2, 1, SKIN_PALETTE.hair_mid);
     }
@@ -282,12 +295,17 @@ function draw_chibi_sprite(canvas_or_ctx, options) {
     px_rect(ctx, 7, 5 + bob_y, 4, 1, SKIN_PALETTE.hair_hi);
     px_rect(ctx, 13, 5 + bob_y, 3, 1, SKIN_PALETTE.hair_hi);
 
-    // 파자마 착용 시 토끼 귀 후드 추가
-    if (options.outfit === 'pajama') {
+    // 기본 후드/파자마/지뢰셋업에 토끼 귀 포인트 추가
+    if (options.outfit === 'pajama' || options.outfit === 'hoodie') {
         px_rect(ctx, 6, 0 + bob_y, 3, 4, outfit.main);
         px_rect(ctx, 15, 0 + bob_y, 3, 4, outfit.main);
-        px_rect(ctx, 7, 1 + bob_y, 1, 2, '#fff');
-        px_rect(ctx, 16, 1 + bob_y, 1, 2, '#fff');
+        px_rect(ctx, 7, 1 + bob_y, 1, 2, outfit.accent);
+        px_rect(ctx, 16, 1 + bob_y, 1, 2, outfit.accent);
+    } else if (options.outfit === 'jirai') {
+        // 지뢰계 레이스 헤드드레스
+        px_rect(ctx, 6, 3 + bob_y, 12, 2, outfit.trim);
+        px_rect(ctx, 8, 2 + bob_y, 2, 1, outfit.accent);
+        px_rect(ctx, 14, 2 + bob_y, 2, 1, outfit.accent);
     }
 
     // 뒷모습이 아닐 때 얼굴과 눈동자 렌더링
@@ -302,7 +320,7 @@ function draw_chibi_sprite(canvas_or_ctx, options) {
                 px_rect(ctx, 8, 11 + bob_y, 1, 1, SKIN_PALETTE.eye_white);
                 px_rect(ctx, 9, 13 + bob_y, 1, 1, SKIN_PALETTE.eye_iris);
             }
-            px_rect(ctx, 7, 14 + bob_y, 2, 1, SKIN_PALETTE.blush);
+            px_rect(ctx, 7, 14 + bob_y, 3, 1, SKIN_PALETTE.pien);
         } else {
             px_rect(ctx, 6, 9 + bob_y, 12, 7, SKIN_PALETTE.base);
             px_rect(ctx, 6, 9 + bob_y, 12, 1, SKIN_PALETTE.shade);
@@ -324,19 +342,20 @@ function draw_chibi_sprite(canvas_or_ctx, options) {
                 px_rect(ctx, 14, 13 + bob_y, 2, 1, SKIN_PALETTE.eye_iris);
             }
 
-            // 볼터치 및 소품
-            px_rect(ctx, 7, 14 + bob_y, 2, 1, SKIN_PALETTE.blush);
-            px_rect(ctx, 15, 14 + bob_y, 2, 1, SKIN_PALETTE.blush);
+            // 지뢰계 붉은 눈밑 피엔 메이크업 & 반창고
+            px_rect(ctx, 7, 14 + bob_y, 3, 1, SKIN_PALETTE.pien);
+            px_rect(ctx, 14, 14 + bob_y, 3, 1, SKIN_PALETTE.pien);
             if (gender === 'girl') {
-                px_rect(ctx, 15, 7 + bob_y, 2, 1, '#ff7eb6');
+                px_rect(ctx, 15, 7 + bob_y, 2, 1, '#ff5c9e');
             } else {
                 px_rect(ctx, 17, 13 + bob_y, 1, 1, SKIN_PALETTE.silver);
+                px_rect(ctx, 15, 8 + bob_y, 2, 1, SKIN_PALETTE.silver);
             }
         }
     } else if (gender === 'girl') {
         // 뒷모습 리본 클립
-        px_rect(ctx, 5, 8 + bob_y, 2, 2, outfit.accent);
-        px_rect(ctx, 17, 8 + bob_y, 2, 2, outfit.accent);
+        px_rect(ctx, 4, 8 + bob_y, 3, 2, outfit.accent);
+        px_rect(ctx, 17, 8 + bob_y, 3, 2, outfit.accent);
     }
 
     // 인형 포옹 포즈 시 품에 토끼 인형 추가
@@ -417,27 +436,40 @@ function draw_portrait(canvas, options) {
         px_rect(ctx, 34, 26, 5, 9, SKIN_PALETTE.hair_dark);
     }
 
-    // 목과 상체 의상
+    // 목, 지뢰계 하트 초커 및 상체 의상
     px_rect(ctx, 20, 31, 8, 7, SKIN_PALETTE.shade);
     px_rect(ctx, 21, 32, 6, 5, SKIN_PALETTE.base);
+    px_rect(ctx, 20, 33, 8, 2, '#140c1f');
+    px_rect(ctx, 23, 33, 2, 2, SKIN_PALETTE.silver);
     px_rect(ctx, 9, 36, 30, 12, SKIN_PALETTE.outline);
     px_rect(ctx, 10, 37, 28, 11, outfit.main);
     px_rect(ctx, 10, 42, 28, 6, outfit.shadow);
-    // 칼라·리본·끈 디테일
-    px_rect(ctx, 17, 36, 14, 4, outfit.trim);
-    px_rect(ctx, 21, 39, 6, 4, outfit.accent);
-    px_rect(ctx, 20, 40, 8, 2, outfit.accent);
+    // 레이스 칼라·대형 리본·하트 참 디테일
+    px_rect(ctx, 15, 36, 18, 4, outfit.trim);
+    px_rect(ctx, 16, 40, 2, 1, outfit.trim);
+    px_rect(ctx, 30, 40, 2, 1, outfit.trim);
+    px_rect(ctx, 19, 38, 10, 5, outfit.accent);
+    px_rect(ctx, 18, 39, 12, 3, outfit.accent);
+    px_rect(ctx, 22, 39, 4, 3, '#b81d62');
+    px_rect(ctx, 23, 40, 2, 1, SKIN_PALETTE.silver);
     if (options.outfit === 'hoodie') {
-        px_rect(ctx, 19, 41, 1, 6, outfit.accent);
-        px_rect(ctx, 28, 41, 1, 6, outfit.accent);
+        px_rect(ctx, 17, 42, 1, 6, outfit.accent);
+        px_rect(ctx, 30, 42, 1, 6, outfit.accent);
     }
 
-    // 파자마 후드 귀
-    if (options.outfit === 'pajama') {
+    // 기본 토끼 후드 & 파자마 토끼 귀 장식
+    if (options.outfit === 'pajama' || options.outfit === 'hoodie') {
         px_rect(ctx, 13, 1, 5, 9, outfit.main);
         px_rect(ctx, 30, 1, 5, 9, outfit.main);
-        px_rect(ctx, 14, 3, 3, 6, '#ffffff');
-        px_rect(ctx, 31, 3, 3, 6, '#ffffff');
+        px_rect(ctx, 14, 3, 3, 6, options.outfit === 'pajama' ? '#ffffff' : outfit.accent);
+        px_rect(ctx, 31, 3, 3, 6, options.outfit === 'pajama' ? '#ffffff' : outfit.accent);
+    } else if (options.outfit === 'jirai') {
+        // 고스로리 토끼 레이스 카추샤
+        px_rect(ctx, 14, 4, 20, 3, outfit.trim);
+        px_rect(ctx, 13, 1, 4, 5, '#1e1529');
+        px_rect(ctx, 31, 1, 4, 5, '#1e1529');
+        px_rect(ctx, 14, 2, 2, 3, outfit.accent);
+        px_rect(ctx, 32, 2, 2, 3, outfit.accent);
     }
 
     // 얼굴형 및 귀
@@ -496,19 +528,25 @@ function draw_portrait(canvas, options) {
         }
     }
 
-    // 볼터치 & 패션 반창고
-    px_rect(ctx, 14, 26, 4, 2, SKIN_PALETTE.blush);
-    px_rect(ctx, 30, 26, 4, 2, SKIN_PALETTE.blush);
+    // 지뢰계 붉은 눈밑 피엔 메이크업 · 볼터치 · 토끼 반창고
+    px_rect(ctx, 16, 25, 5, 1, SKIN_PALETTE.pien);
+    px_rect(ctx, 27, 25, 5, 1, SKIN_PALETTE.pien);
+    px_rect(ctx, 14, 26, 5, 2, SKIN_PALETTE.blush);
+    px_rect(ctx, 29, 26, 5, 2, SKIN_PALETTE.blush);
     if (emotion === 'shy' || emotion === 'obsess') {
-        px_rect(ctx, 15, 26, 1, 2, '#ff4d8d');
-        px_rect(ctx, 17, 26, 1, 2, '#ff4d8d');
-        px_rect(ctx, 30, 26, 1, 2, '#ff4d8d');
-        px_rect(ctx, 32, 26, 1, 2, '#ff4d8d');
+        px_rect(ctx, 15, 26, 1, 2, '#ff2e7e');
+        px_rect(ctx, 17, 26, 1, 2, '#ff2e7e');
+        px_rect(ctx, 30, 26, 1, 2, '#ff2e7e');
+        px_rect(ctx, 32, 26, 1, 2, '#ff2e7e');
     }
     if (gender === 'girl') {
-        // 오른쪽 볼 위 작은 파스텔 반창고
-        px_rect(ctx, 30, 27, 4, 2, '#ffffff');
-        px_rect(ctx, 31, 27, 2, 2, '#ffc2de');
+        // 오른쪽 볼 위 토끼 귀 모양 반창고
+        px_rect(ctx, 29, 27, 5, 2, '#ffffff');
+        px_rect(ctx, 31, 27, 2, 2, '#ffb3d6');
+    } else {
+        // 남자 지뢰계 콧등/볼 반창고 포인트
+        px_rect(ctx, 22, 25, 4, 2, '#ffffff');
+        px_rect(ctx, 23, 25, 2, 2, '#ffb3d6');
     }
 
     // 입 표정 및 타이핑 립싱크
@@ -527,17 +565,21 @@ function draw_portrait(canvas, options) {
         px_rect(ctx, 23, 29, 2, 1, '#a84b6a');
     }
 
-    // 앞머리 및 성별별 헤어 디테일
+    // 앞머리 및 성별별 헤어 디테일(토끼 머리핀 / 실버 클립)
     px_rect(ctx, 12, 14, 4, 9, SKIN_PALETTE.hair_dark);
     px_rect(ctx, 32, 14, 4, 9, SKIN_PALETTE.hair_dark);
     px_rect(ctx, 16, 14, 3, 6, SKIN_PALETTE.hair_dark);
     px_rect(ctx, 21, 13, 3, 7, SKIN_PALETTE.hair_dark);
     px_rect(ctx, 26, 14, 4, 6, SKIN_PALETTE.hair_dark);
     if (gender === 'girl') {
-        px_rect(ctx, 29, 14, 4, 2, '#ff7eb6');
+        px_rect(ctx, 29, 14, 4, 2, '#ff5c9e');
+        px_rect(ctx, 30, 12, 1, 2, '#fff2f8');
+        px_rect(ctx, 32, 12, 1, 2, '#fff2f8');
     } else {
         px_rect(ctx, 23, 4, 3, 3, SKIN_PALETTE.hair_mid);
         px_rect(ctx, 25, 3, 3, 2, SKIN_PALETTE.hair_dark);
+        px_rect(ctx, 15, 14, 4, 1, SKIN_PALETTE.silver);
+        px_rect(ctx, 16, 15, 2, 1, '#ff5c9e');
     }
 
     // 감정 이펙트(하트 / 반짝이 / 눈물)
@@ -646,21 +688,18 @@ function draw_room_scene(canvas, state, tick, near_obj) {
     }
     ctx.imageSmoothingEnabled = false;
 
-    // 1) 상단 벽지 (타일 행 0~1) 및 가구 벽걸이 전구·포스터
-    px_rect(ctx, 0, 0, 240, 32, '#2b1e47');
+    // 1) 상단 벽지 (타일 행 0~1) 및 가구 벽걸이 전구·토끼 포스터
+    px_rect(ctx, 0, 0, 240, 32, '#281b42');
     for (tx = 0; tx < 240; tx += 8) {
-        px_rect(ctx, tx, 0, 2, 32, '#23173b');
+        px_rect(ctx, tx, 0, 2, 32, '#201536');
         if (tx % 16 === 0) {
             px_rect(ctx, tx + 2, 3, 4, 1, '#584182');
-            px_rect(ctx, tx + 3, 4, 2, 2, (tick + tx) % 40 < 20 ? '#fde047' : '#ff9ecd');
+            px_rect(ctx, tx + 3, 4, 2, 2, (tick + tx) % 40 < 20 ? '#fde047' : '#ff5c9e');
         }
     }
-    px_rect(ctx, 36, 7, 16, 18, '#160e26');
-    px_rect(ctx, 38, 9, 12, 14, '#59336e');
-    px_rect(ctx, 41, 13, 2, 2, '#ff8ec2');
-    px_rect(ctx, 45, 13, 2, 2, '#ff8ec2');
-    px_rect(ctx, 42, 15, 4, 2, '#ff8ec2');
-    px_rect(ctx, 43, 17, 2, 1, '#ff8ec2');
+    px_rect(ctx, 36, 7, 16, 18, '#140c22');
+    px_rect(ctx, 38, 9, 12, 14, '#472559');
+    draw_matrix(ctx, BUNNY_POSTER_MATRIX, { W: '#fff5fa', P: '#ff6ba8', K: '#1a1126' }, 40, 12);
     px_rect(ctx, 0, 30, 240, 2, '#160e26');
 
     // 2) 중앙 계절 창문 (x: 96..144, y: 4..28) 및 파스텔 커튼
@@ -695,46 +734,63 @@ function draw_room_scene(canvas, state, tick, near_obj) {
             px_rect(ctx, tx * TILE_SIZE, ty * TILE_SIZE + 15, TILE_SIZE, 1, '#2c1e3b');
         }
     }
-    // 중앙 체크 러그 (타일 4~10, 행 4~7)
+    // 중앙 지뢰계 블랙·핑크 체크 러그 및 레이스 테두리 (타일 4~10, 행 4~7)
     for (ty = 4; ty <= 7; ty += 1) {
         for (tx = 4; tx <= 10; tx += 1) {
-            const rug_color = (tx + ty) % 2 === 0 ? '#5c2d5c' : '#4a234f'; // 러그 체크 색상
+            const rug_color = (tx + ty) % 2 === 0 ? '#5c2653' : '#241430'; // 지뢰계 블랙·핑크 체크 색상
             px_rect(ctx, tx * TILE_SIZE, ty * TILE_SIZE, TILE_SIZE, TILE_SIZE, rug_color);
         }
     }
-    px_rect(ctx, 64, 64, 112, 2, '#ff8ec2');
-    px_rect(ctx, 64, 126, 112, 2, '#ff8ec2');
+    px_rect(ctx, 64, 64, 112, 2, '#ff7eb6');
+    px_rect(ctx, 64, 126, 112, 2, '#ff7eb6');
+    for (tx = 66; tx < 174; tx += 6) {
+        px_rect(ctx, tx, 62, 3, 2, '#ffe4f3');
+        px_rect(ctx, tx, 128, 3, 2, '#ffe4f3');
+    }
 
-    // 4) 가구 1: 토끼 쿠션 침대 (타일 1..3, 행 2..4 -> x:16..60, y:34..76)
-    px_rect(ctx, 16, 34, 44, 42, '#171024');
-    px_rect(ctx, 18, 36, 40, 38, '#5b417a');
-    px_rect(ctx, 20, 38, 36, 12, '#efe6ff');
-    px_rect(ctx, 28, 39, 10, 7, '#ffc2de');
-    px_rect(ctx, 20, 50, 36, 22, '#ff80ba');
-    px_rect(ctx, 20, 62, 36, 10, '#d94d8c');
+    // 4) 가구 1: 토끼 귀 쿠션 침대 (타일 1..3, 행 2..4 -> x:16..60, y:34..76)
+    px_rect(ctx, 22, 28, 5, 7, '#1a1126');
+    px_rect(ctx, 23, 29, 3, 5, '#ff7eb6');
+    px_rect(ctx, 49, 28, 5, 7, '#1a1126');
+    px_rect(ctx, 50, 29, 3, 5, '#ff7eb6');
+    px_rect(ctx, 16, 34, 44, 42, '#140c20');
+    px_rect(ctx, 18, 36, 40, 38, '#38224a');
+    px_rect(ctx, 20, 38, 36, 12, '#fff2f8');
+    // 침대 위 토끼 쿠션
+    px_rect(ctx, 29, 39, 2, 3, '#ffc2de');
+    px_rect(ctx, 35, 39, 2, 3, '#ffc2de');
+    px_rect(ctx, 28, 41, 10, 6, '#ffc2de');
+    px_rect(ctx, 30, 43, 1, 1, '#1a1126');
+    px_rect(ctx, 35, 43, 1, 1, '#1a1126');
+    px_rect(ctx, 20, 50, 36, 22, '#ff6ba8');
+    px_rect(ctx, 20, 62, 36, 10, '#26142e');
 
-    // 5) 가구 2: 인형 장식 선반 (타일 11..13, 행 2..3 -> x:176..224, y:32..60)
-    px_rect(ctx, 176, 32, 48, 28, '#191026');
-    px_rect(ctx, 178, 34, 44, 24, '#5e4369');
-    px_rect(ctx, 178, 45, 44, 3, '#3b2845');
-    // 기본 장식(소형 화분 & 책)
-    px_rect(ctx, 182, 37, 5, 8, '#60a5fa');
-    px_rect(ctx, 188, 39, 4, 6, '#f472b6');
-    // 상점 구매 장식: 토끼 인형
+    // 5) 가구 2: 토끼 인형 장식 선반 (타일 11..13, 행 2..3 -> x:176..224, y:32..60)
+    px_rect(ctx, 176, 32, 48, 28, '#140c20');
+    px_rect(ctx, 178, 34, 44, 24, '#452b54');
+    px_rect(ctx, 178, 45, 44, 3, '#291736');
+    // 기본 장식(소형 미니 토끼 + 지뢰계 다이어리)
+    px_rect(ctx, 181, 36, 2, 3, '#fbcfe8');
+    px_rect(ctx, 184, 36, 2, 3, '#fbcfe8');
+    px_rect(ctx, 181, 39, 6, 5, '#fbcfe8');
+    px_rect(ctx, 189, 39, 4, 6, '#ff5c9e');
+    // 상점 구매 장식: 눈물점 토끼 인형
     if (owned.indexOf('rabbit_plush') !== -1) {
-        px_rect(ctx, 198, 36, 2, 4, '#ffe4f1');
-        px_rect(ctx, 202, 36, 2, 4, '#ffe4f1');
-        px_rect(ctx, 197, 39, 8, 6, '#ffe4f1');
+        px_rect(ctx, 198, 35, 2, 5, '#fff0f7');
+        px_rect(ctx, 202, 35, 2, 5, '#fff0f7');
+        px_rect(ctx, 197, 39, 8, 6, '#fff0f7');
         px_rect(ctx, 199, 41, 1, 1, '#1a1126');
         px_rect(ctx, 202, 41, 1, 1, '#1a1126');
+        px_rect(ctx, 199, 42, 1, 1, '#ff4d8d');
     }
-    // 상점 구매 장식: 검은 고양이 쿠션
+    // 상점 구매 장식: 검은 롭이어 지뢰 토끼 인형
     if (owned.indexOf('cat_plush') !== -1) {
-        px_rect(ctx, 210, 37, 2, 2, '#1f172b');
-        px_rect(ctx, 215, 37, 2, 2, '#1f172b');
-        px_rect(ctx, 209, 39, 9, 6, '#1f172b');
-        px_rect(ctx, 211, 41, 1, 1, '#fde047');
-        px_rect(ctx, 215, 41, 1, 1, '#fde047');
+        px_rect(ctx, 208, 38, 2, 6, '#140c20');
+        px_rect(ctx, 217, 38, 2, 6, '#140c20');
+        px_rect(ctx, 210, 38, 7, 7, '#1e1529');
+        px_rect(ctx, 211, 40, 1, 1, '#ff3b8b');
+        px_rect(ctx, 215, 40, 1, 1, '#ff3b8b');
+        px_rect(ctx, 212, 43, 3, 2, '#ff5c9e');
     }
     // 상점 구매 장식: 라벤더 무드 캔들
     if (owned.indexOf('aroma_candle') !== -1) {
@@ -743,24 +799,27 @@ function draw_room_scene(canvas, state, tick, near_obj) {
     }
 
     // 6) 가구 3: 고딕 전신 거울 (타일 1..2, 행 6..7 -> x:16..42, y:94..126)
-    px_rect(ctx, 16, 94, 24, 32, '#241838');
+    px_rect(ctx, 16, 94, 24, 32, '#1d122e');
     px_rect(ctx, 19, 97, 18, 26, '#7dd3fc');
     px_rect(ctx, 21, 99, 6, 18, '#bae6fd');
-    px_rect(ctx, 26, 94, 4, 2, '#ff7eb6');
+    px_rect(ctx, 26, 93, 4, 3, '#ff5c9e');
 
-    // 7) 가구 4: 새벽 PC 책상 (타일 11..13, 행 5..7 -> x:178..226, y:82..120)
-    px_rect(ctx, 178, 86, 46, 30, '#181026');
-    px_rect(ctx, 180, 88, 42, 18, '#533c69');
+    // 7) 가구 4: 새벽 PC 책상 + 토끼 귀 모니터 (타일 11..13, 행 5..7 -> x:178..226, y:82..120)
+    px_rect(ctx, 178, 86, 46, 30, '#140c20');
+    px_rect(ctx, 180, 88, 42, 18, '#412854');
+    // 모니터 상단 토끼 귀 커버
+    px_rect(ctx, 191, 71, 4, 5, '#ff7eb6');
+    px_rect(ctx, 207, 71, 4, 5, '#ff7eb6');
     // 모니터 화면 (네온 깜박임)
     px_rect(ctx, 188, 76, 26, 16, '#140e24');
-    px_rect(ctx, 190, 78, 22, 12, '#22d3ee');
+    px_rect(ctx, 190, 78, 22, 12, '#ff85be');
     px_rect(ctx, 192, 80, 14, 2, '#ffffff');
-    px_rect(ctx, 192, 84, 10, 2, tick % 30 < 15 ? '#ff7eb6' : '#a78bfa');
-    // 키보드 및 딸기우유 컵
+    px_rect(ctx, 192, 84, 10, 2, tick % 30 < 15 ? '#22d3ee' : '#fef08a');
+    // 키보드 및 토끼 딸기우유 컵
     px_rect(ctx, 190, 94, 18, 4, '#cbd5e1');
     px_rect(ctx, 212, 93, 5, 6, '#ff9ecd');
     // 의자
-    px_rect(ctx, 172, 98, 10, 14, '#3a2854');
+    px_rect(ctx, 172, 98, 10, 14, '#291a3d');
 
     // 8) 가구 5: 현관문 (하단 중앙 x: 96..144, y: 144..160)
     px_rect(ctx, 98, 144, 44, 16, '#5c3c6b');

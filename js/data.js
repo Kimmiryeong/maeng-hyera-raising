@@ -52,26 +52,26 @@ const ACTIVITIES = [
     {
         id: 'illust',
         category: 'learn',
-        name: '디지털 일러스트',
+        name: '토끼 지뢰 일러스트',
         icon: '🎨',
         cost: 200,
-        desc: '타블렛으로 새벽 감성이 담긴 소녀·소년 일러스트를 그립니다.',
+        desc: '타블렛으로 눈물점 토끼와 새벽 지뢰감성 일러스트를 그립니다.',
         effects: { sens: 6, intel: 3, stress: 7 },
         stage: 'studio',
         pose: 'study',
-        diary_text: '타블렛 앞에 앉아 밤새 명암을 다듬었다.'
+        diary_text: '리본을 맨 토끼 소녀 일러스트의 명암을 밤새 다듬었다.'
     },
     {
         id: 'styling',
         category: 'learn',
-        name: '지뢰계 스타일링',
+        name: '피엔 메이크업·지뢰 코디',
         icon: '💄',
         cost: 250,
-        desc: '리본, 눈 밑 블러셔, 다크 코디를 연구하며 분위기를 가꿉니다.',
+        desc: '붉은 눈밑 블러셔, 레이스 리본, 블랙×핑크 코디를 연구합니다.',
         effects: { charm: 7, obsession: 5, stress: 5 },
         stage: 'mirror',
         pose: 'happy',
-        diary_text: '거울 앞에서 가장 마음에 드는 뾰족한 눈빛을 연습했다.'
+        diary_text: '거울 앞에서 눈 밑을 촉촉하게 물들이는 피엔 메이크업을 완성했다.'
     },
     {
         id: 'study',
@@ -124,14 +124,14 @@ const ACTIVITIES = [
     {
         id: 'mascot',
         category: 'work',
-        name: '인형탈 거리홍보',
-        icon: '🧸',
+        name: '토끼 인형탈 거리홍보',
+        icon: '🐰',
         cost: -600,
-        desc: '커다란 토끼 인형탈을 쓰고 전단지를 나눠주며 체력을 기릅니다.',
+        desc: '사랑해 마지않는 거대 토끼 인형탈을 쓰고 전단지를 나눠주며 체력을 기릅니다.',
         effects: { stamina: 5, social: 4, stress: 8 },
         stage: 'street',
         pose: 'work',
-        diary_text: '인형탈 속에서는 누구의 시선도 두렵지 않아 마음이 편했다.'
+        diary_text: '좋아하는 토끼 인형탈을 쓰니 이상하게 용기가 솟아 깡총깡총 뛰어다녔다!'
     },
     {
         id: 'commission',
@@ -184,14 +184,14 @@ const ACTIVITIES = [
     {
         id: 'plush_talk',
         category: 'rest',
-        name: '인형 끌어안고 수다',
+        name: '토끼 인형 껴안고 수다',
         icon: '🎀',
         cost: 0,
-        desc: '방에서 서로 기대앉아 시시콜콜한 이야기를 나눕니다.',
+        desc: '애착 토끼 인형을 끌어안고 나란히 앉아 시시콜콜한 이야기를 나눕니다.',
         effects: { stress: -12, trust: 4, obsession: 3 },
         stage: 'room_day',
         pose: 'hug',
-        diary_text: '아무 말 안 하고 기대어 있는 것만으로도 심장이 진정됐다.'
+        diary_text: '토끼 인형 귀를 만지작거리며 네 옆에 기대어 있으니 심장이 진정됐다.'
     }
 ]; // 스케줄에서 선택 가능한 배움·알바·휴식 12종 활동 목록
 
@@ -239,22 +239,22 @@ const SHOP_ITEMS = [
     {
         id: 'rabbit_plush',
         type: 'decor',
-        name: '눈물점 토끼 인형',
+        name: '눈물점 하얀 토끼 인형',
         icon: '🐰',
         price: 500,
-        desc: '방 선반에 놓이는 애착 토끼 인형! (1회 구매) 신뢰도 +7, 감수성 +4, 과몰입 +4',
+        desc: '방 선반에 놓이는 최애 애착 토끼 인형! (1회 구매) 신뢰도 +7, 감수성 +4, 과몰입 +4',
         effects: { trust: 7, sens: 4, obsession: 4 },
-        reaction: '앗, 나랑 눈 밑 점이 똑같네! 이제 밤에 혼자 있어도 덜 외롭겠어.'
+        reaction: '으아앗 토끼다!! 나랑 눈 밑 점이 똑같네! 평생 내 침대 옆에서 재울 거야…!'
     },
     {
         id: 'cat_plush',
         type: 'decor',
-        name: '검은 고양이 쿠션',
-        icon: '🐈‍⬛',
+        name: '검은 롭이어 지뢰 토끼',
+        icon: '🖤',
         price: 650,
-        desc: '방 선반에 추가되는 도도한 검은 고양이! (1회 구매) 매력 +5, 사회성 +4, 스트레스 -10',
+        desc: '방 선반에 추가되는 핑크 눈 고딕 토끼 인형! (1회 구매) 매력 +5, 사회성 +4, 스트레스 -10',
         effects: { charm: 5, social: 4, stress: -10 },
-        reaction: '고양이가 시크해서 멋있어…! 방 분위기가 한층 더 우리답게 변했다.'
+        reaction: '까맣고 처진 토끼 귀에 핑크 리본이라니 완전 취향 저격이야…! 토끼 가족이 늘었다!'
     },
     {
         id: 'aroma_candle',
@@ -269,46 +269,46 @@ const SHOP_ITEMS = [
     {
         id: 'hoodie',
         type: 'outfit',
-        name: '기본 오버핏 후드',
-        icon: '🧥',
+        name: '지뢰계 토끼 집업 후드',
+        icon: '🐰',
         price: 0,
-        short_label: '후드',
-        desc: '품이 넉넉하고 포근한 보라빛 다크 후드티. 언제든 무료로 갈아입을 수 있습니다.',
+        short_label: '토끼후드',
+        desc: '토끼 귀 후드와 블랙×핑크 리본 레이스가 돋보이는 시그니처 기본복!',
         effects: {},
-        reaction: '역시 이 헐렁한 소매가 제일 마음 편해.'
+        reaction: '역시 이 토끼 귀 후드랑 하트 초커가 제일 나답고 마음 편해!'
     },
     {
         id: 'jirai',
         type: 'outfit',
-        name: '지뢰계 레이스 셋업',
+        name: '고스로리 토끼 풀셋업',
         icon: '🎀',
         price: 900,
-        short_label: '지뢰계',
-        desc: '프릴과 리본, 다크 핑크 포인트가 돋보이는 시그니처 의상! 매력 +8, 과몰입 +5',
+        short_label: '고스로리',
+        desc: '토끼 카추샤, 겹겹의 흰 레이스, 블랙×네온핑크 리본 풀착장! 매력 +8, 과몰입 +5',
         effects: { charm: 8, obsession: 5 },
-        reaction: '어때? 어둠 속에서 제일 반짝이는 지뢰계 느낌 나지?!'
+        reaction: '어때?! 토끼 귀 레이스 카추샤까지 완벽한 지뢰계 그 자체지?!'
     },
     {
         id: 'pajama',
         type: 'outfit',
-        name: '토끼 귀 수면 잠옷',
+        name: '복슬복슬 핑크 토끼 잠옷',
         icon: '🌙',
         price: 750,
-        short_label: '잠옷',
-        desc: '보들보들한 파스텔 핑크 룸웨어. 체력 +5, 신뢰도 +6, 스트레스 -8',
+        short_label: '토끼잠옷',
+        desc: '길고 보들보들한 토끼 귀가 달린 파스텔 핑크 룸웨어! 체력 +5, 신뢰도 +6, 스트레스 -8',
         effects: { stamina: 5, trust: 6, stress: -8 },
-        reaction: '부드러워… 집에서는 계속 이거 입고 네 옆에 붙어있고 싶어.'
+        reaction: '폭신한 토끼 귀 모자 너무 좋아… 집에선 계속 토끼가 되어 있을래!'
     },
     {
         id: 'blazer',
         type: 'outfit',
-        name: '다크 스쿨 블레이저',
+        name: '다크 세일러 지뢰 교복',
         icon: '🎓',
         price: 850,
-        short_label: '교복풍',
-        desc: '깔끔한 실루엣의 다크 네이비 블레이저. 지성 +7, 사회성 +6',
+        short_label: '지뢰교복',
+        desc: '어두운 세일러 카라에 진홍빛 리본을 매치한 지뢰계 교복풍 코디. 지성 +7, 사회성 +6',
         effects: { intel: 7, social: 6 },
-        reaction: '왠지 똑 부러진 사람이 된 기분이야! 밖에 나가도 자신감이 좀 생기네.'
+        reaction: '단정하면서도 다크한 지뢰 감성은 포기 못 하지! 어때, 잘 어울려?'
     }
 ]; // 상점 선물·방 장식·착용 의상 아이템 정의 배열
 
@@ -350,7 +350,7 @@ const CARE_ACTIONS = [
 const ROOM_OBJECTS = [
     {
         id: 'bed',
-        name: '토끼 쿠션 침대',
+        name: '토끼 귀 쿠션 침대',
         tile_x: 1,
         tile_y: 2,
         w_tiles: 3,
@@ -360,7 +360,7 @@ const ROOM_OBJECTS = [
     },
     {
         id: 'mirror',
-        name: '고딕 전신 거울',
+        name: '피엔 메이크업 거울',
         tile_x: 1,
         tile_y: 6,
         w_tiles: 2,
@@ -380,7 +380,7 @@ const ROOM_OBJECTS = [
     },
     {
         id: 'shelf',
-        name: '인형 장식 선반',
+        name: '토끼 인형 진열대',
         tile_x: 11,
         tile_y: 2,
         w_tiles: 3,
@@ -527,12 +527,12 @@ const ENDINGS = [
     {
         id: 'hikikomori',
         rank: 'DARK-CUTE END',
-        title: '둘만의 영원한 인형 방',
+        title: '토끼와 둘만의 영원한 인형 방',
         badge: '🖤',
         emotion: 'obsess',
-        subtitle: '바깥세상 대신 너만을 온전히 독점하기로 한 결말',
+        subtitle: '바깥세상 대신 토끼 인형들과 너만을 독점하기로 한 결말',
         condition_desc: '과몰입 78 이상 & 사회성 35 미만',
-        epilogue: '현관문의 자물쇠는 두 번 잠겨 있고, 방 안에는 수집한 인형과 라벤더 향기가 가득합니다.\n{name}은(는) 네 소매를 꼭 쥔 채 달콤하게 속삭입니다.\n"바깥은 너무 시끄럽고 차갑잖아. 여기선 내가 전부 해줄 테니까, 평생 나만 봐줘."'
+        epilogue: '현관문의 자물쇠는 두 번 잠겨 있고, 방 안은 수집한 토끼 인형과 검은 레이스로 가득합니다.\n{name}은(는) 토끼 쿠션을 쥔 채 네 소매를 잡아당기며 달콤하게 속삭입니다.\n"바깥은 너무 시끄럽고 차갑잖아. 우리 토끼들이랑 여기서 평생 나만 봐줘."'
     },
     {
         id: 'true_partner',
@@ -547,12 +547,12 @@ const ENDINGS = [
     {
         id: 'influencer',
         rank: 'STAR END',
-        title: '지뢰계 아이콘 인플루언서',
+        title: '지뢰계 토끼 아이콘 인플루언서',
         badge: '🎀',
         emotion: 'happy',
-        subtitle: '독보적인 감성 비주얼로 수십만 팔로워를 사로잡은 결말',
+        subtitle: '피엔 메이크업과 토끼 지뢰 룩으로 수십만 팔로워를 사로잡은 결말',
         condition_desc: '매력 72 이상 & 과몰입 60 이상',
-        epilogue: '리본과 다크 파스텔 룩으로 화제를 모은 {name}은(는) 어느새 Z세대가 열광하는 패션 아이콘이 되었습니다.\n촬영이 끝나자마자 매니저 대신 네게 달려와 투정을 부리는 건 예전과 똑같습니다.\n"좋아요 십만 개보다 네가 찍어준 셀카가 백 배 더 좋아!"'
+        epilogue: '검은 리본, 눈 밑 붉은 블러셔, 애착 토끼 인형으로 화제를 모은 {name}은(는) 어느새 지뢰계 패션의 대표 아이콘이 되었습니다.\n촬영이 끝나자마자 매니저 대신 네게 달려와 투정을 부리는 건 예전과 똑같습니다.\n"좋아요 십만 개보다 네가 찍어준 셀카가 백 배 더 좋아!"'
     },
     {
         id: 'illustrator',
@@ -587,12 +587,12 @@ const ENDINGS = [
     {
         id: 'cafe_owner',
         rank: 'COZY END',
-        title: '새벽 두 시의 고양이 카페 주인',
+        title: '새벽 두 시의 토끼 카페 주인',
         badge: '☕',
         emotion: 'happy',
-        subtitle: '잠 못 드는 사람들에게 따뜻한 음료를 내어주는 결말',
+        subtitle: '잠 못 드는 사람들에게 따뜻한 딸기라떼를 내어주는 결말',
         condition_desc: '사회성 68 이상 & 매력 55 이상 & 체력 55 이상',
-        epilogue: '작은 골목길에 연한 핑크빛 간판을 단 심야 카페를 오픈했습니다.\n잠 못 이루는 손님들에게 직접 만든 딸기라떼를 건네며 {name}은(는) 밝게 웃습니다.\n"마지막 테이블은 언제나 네 전용석인 거 알지?"'
+        epilogue: '작은 골목길에 토끼 귀 네온사인을 단 심야 지뢰감성 카페를 오픈했습니다.\n잠 못 이루는 손님들에게 직접 토끼 라떼아트를 그려 건네며 {name}은(는) 밝게 웃습니다.\n"마지막 테이블은 언제나 네 전용석인 거 알지?"'
     },
     {
         id: 'midnight_streamer',

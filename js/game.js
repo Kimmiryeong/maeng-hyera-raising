@@ -1846,8 +1846,8 @@ function interact_with_room_object(obj) {
             {
                 emotion: game_state.stats.stress >= 70 ? 'sleepy' : 'shy',
                 text: game_state.stats.stress >= 70
-                    ? '토끼 쿠션 침대… 오늘 좀 피곤해서 당장이라도 이불 속으로 기어들어가고 싶어.'
-                    : '내 보드라운 토끼 쿠션이야. 가끔 밤새 폰 보다 여기서 그대로 잠들어.'
+                    ? '토끼 귀 침대… 피곤해서 당장 토끼 쿠션 껴안고 이불 속으로 숨고 싶어.'
+                    : '내가 제일 좋아하는 토끼 귀 헤드보드 침대야! 밤마다 토끼 인형이랑 같이 자.'
             }
         ]);
         return;
@@ -1856,7 +1856,7 @@ function interact_with_room_object(obj) {
         start_dialogue_sequence([
             {
                 emotion: 'happy',
-                text: '오늘 착장 어때? 현재 매력은 ' + game_state.stats.charm + '점이야! 상점 옷장에서 다른 옷도 입어볼 수 있어.'
+                text: '오늘 눈 밑 피엔 메이크업이랑 지뢰계 착장 어때? 현재 매력은 ' + game_state.stats.charm + '점이야!'
             }
         ]);
         return;
@@ -1866,8 +1866,8 @@ function interact_with_room_object(obj) {
             {
                 emotion: plush_count > 0 ? 'happy' : 'normal',
                 text: plush_count > 0
-                    ? '인형 선반에 소중한 보물이 ' + plush_count + '개나 놓여 있어! 네가 사 준 거라 볼 때마다 기분 좋아.'
-                    : '아직은 휑한 인형 선반이야. 상점에서 토끼 인형이나 캔들을 사 주면 여기에 놓을 수 있어!'
+                    ? '토끼 인형 진열대에 새 식구가 ' + plush_count + '개나 더 늘었어! 세상에, 토끼는 몇 마리가 있어도 부족하다니까.'
+                    : '내 소중한 토끼 진열대야! 상점에서 눈물점 토끼나 검은 롭이어 토끼를 사 주면 여기에 전시할래!'
             }
         ]);
         return;
@@ -1877,8 +1877,8 @@ function interact_with_room_object(obj) {
             {
                 emotion: game_state.stats.obsession >= 65 ? 'obsess' : 'normal',
                 text: game_state.stats.obsession >= 65
-                    ? '모니터 불빛을 켜 두고 네 사진 폴더만 몇 번이나 열어봤는지 몰라… 헤헤.'
-                    : '새벽 감성 일러스트도 그리고 커미션도 받는 내 전용 작업 책상이야!'
+                    ? '토끼 귀 모니터 켜 두고 네 사진이랑 최애 토끼 굿즈만 몇 번이나 봤는지 몰라… 헤헤.'
+                    : '토끼 귀를 달아 둔 내 전용 작업 책상이야! 새벽마다 일러스트도 그리고 SNS도 확인해.'
             }
         ]);
         return;
@@ -2131,11 +2131,11 @@ function start_new_game(gender, char_name) {
     start_dialogue_sequence([
         {
             emotion: 'shy',
-            text: '저기… 나 같은 애를 정말 1년 동안이나 돌봐줄 거야?\n내 이름은 {name}이야. 잘 부탁해!'
+            text: '저기… 나 같은 애를 정말 1년 동안이나 돌봐줄 거야?\n내 이름은 {name}이야. 토끼랑 블랙×핑크 리본, 눈 밑 메이크업을 제일 좋아해!'
         },
         {
             emotion: 'happy',
-            text: '방향키로 방을 돌아다니거나 가구를 눌러도 되고, 오른쪽 [이번 달 스케줄]로 4월 계획을 세워보자!'
+            text: '방 안도 내 취향대로 토끼로 꾸며뒀어. 방향키나 클릭으로 돌아다니고, 오른쪽 [이번 달 스케줄]로 4월 계획을 세워보자!'
         }
     ]);
 }
